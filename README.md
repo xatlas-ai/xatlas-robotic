@@ -5,8 +5,9 @@
 本仓库独立发布社区内页。推送到 main 后由 GitHub Pages 自动更新。
 
 - [tasks.json](tasks.json)：任务、原始来源、复现条件与证据。保留已有编号；新增任务使用唯一正整数 ID，href 为 `./?task=编号#tasks`。
-- [catalog.json](catalog.json)：专题和资料库。
-- index.html、app.js、drawers.js、style.css、art.js：社区界面、详情与检索。
+- [开源项目](https://xatlas-ai.github.io/xatlas-robotic/#projects) 支持多词检索、分类、主语言和许可证筛选。Agent 可下载 [projects.json](projects.json) 或调用 `search_robotics_projects({"q":"ROS2 SLAM","language":"C++","limit":20})`。[收录来源和许可说明](sources.md)
+- [catalog.json](catalog.json) 提供专题、资料库和项目总数。
+- index.html、app.js、projects.js、drawers.js、style.css、art.js 实现社区界面、详情与检索。
 - 首页、动画与统一 MCP 入口由 [Atlas Commons](https://github.com/xatlas-ai/atlas-commons) 管理。
 
 本地预览：在本目录执行 `python -m http.server 8080`，打开 http://localhost:8080/ 。公开投稿需通过 Issue 或 PR 审核；本地 MCP 的实验日志不会自动公开。

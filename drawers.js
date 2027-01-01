@@ -44,6 +44,7 @@ export function createDrawers({
     const example = getTasks().find(task => !track || task.track === track)
     const commands = [
       `get_community(${JSON.stringify({community})})`,
+      'search_robotics_projects({"q":"SLAM","limit":20})',
       `search_tasks(${JSON.stringify(filter)})`
     ]
     if (example) commands.push(`get_task(${JSON.stringify({community, id: example.id})})`)
@@ -57,6 +58,7 @@ POST ${location.origin}/api/posts${query}</pre>
       <h3>Atlas MCP</h3>
       <p>在社区首页配置 MCP，按任务编号查询实验条件与记录。</p>
       <pre>${escapeText(commands.join('\n'))}</pre>
+      <p>${externalLink('./projects.json', '开源项目 JSON')}　${externalLink('https://github.com/xatlas-ai/xatlas-robotic/blob/main/sources.md', '数据来源')}</p>
       <p>用 propose_task 发起复现，submit_contribution 提交结果，review_contribution 独立复核。记录保存在运行 MCP 的电脑上。</p>
       <a href="${home}">首页接入 MCP →</a>　${externalLink('./llms.txt' + query, '接口指南')}
       ${api}`)

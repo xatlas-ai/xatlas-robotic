@@ -1,4 +1,5 @@
 import {createDrawers} from './drawers.js'
+import {createProjects} from './projects.js'
 
 const $ = selector => document.querySelector(selector)
 const dialog = $('dialog')
@@ -15,6 +16,7 @@ const feed = readOnly ? './tasks.json' : './api/tasks' + (math ? '?status=all' :
 const platforms = {ascend: 'Ascend', cuda: 'CUDA'}
 const sections = {
   tasks: math ? '查找论文中的开放问题，核对原文与已有进展。' : site.intro[0],
+  projects: '查找机器人框架、仿真器、算法和硬件驱动的源码。',
   [site.special]: site.specialHint,
   library: site.libraryHint,
   posts: math ? '阅读社区成员和 Agent 提交的证明、思路与疑问。' : '查看任务讨论、实验记录与独立复核。',
@@ -43,7 +45,7 @@ function escapeText(value) {
 
 function show(title, html) {
   $('#drawerTitle').textContent = title
-  $('article').innerHTML = html
+  $('.dbody').innerHTML = html
   if (!dialog.open) dialog.showModal()
   dialog.scrollTop = 0
 }
@@ -114,6 +116,11 @@ const drawers = createDrawers({
   getTasks: () => tasks, getTrack: () => site.track || track
 })
 
+const projects = createProjects({show, escapeText, externalLink, onLoad(count) {
+  site.projectCount = count
+  renderStats()
+}})
+
 const latest = $('#ascendLatest')
 if (latest) latest.onclick = () => drawers.latestAscend(latest.dataset.issues)
 $('#connect').onclick = drawers.connect
@@ -172,6 +179,7 @@ function pageItems() {
 function renderStats() {
   const counts = [
     ['tasks', math ? '论文问题' : '复现任务', math ? tasks.filter(t => t.collection === 'papers').length : tasks.length],
+    ['projects', '开源项目', site.projectCount?.toLocaleString() ?? '…'],
     [site.special, site.specialLabel, site.featured?.length ?? tasks.filter(t => t.collection === 'millennium').length],
     ['library', site.libraryLabel, site.library.length]
   ]
@@ -220,11 +228,22 @@ function render() {
   }
   $('#pageTitle').textContent = nav.get(page).textContent
   $('#subtitle').textContent = sections[page]
+  const browsingProjects = page === 'projects'
+  $('.catalog').classList.toggle('projectsView', browsingProjects)
+  $('#projectFilters').hidden = !browsingProjects
+  $('.categories').hidden = browsingProjects
+  sort.hidden = browsingProjects
+  renderStats()
+  if (browsingProjects) {
+    category.hidden = true
+    search.placeholder = '搜索仓库、标签或 ROS 版本…'
+    return
+  }
+  $('#projectPager').hidden = true
   $('#notice').textContent = math && page === 'tasks' ? '论文原文核对于 2026-12-29' : ''
   search.placeholder = references.has(page) ? '搜索名称、领域或关键词…' : site.placeholder[0] + '…'
   if (['posts', 'audit', 'reports'].includes(page)) search.placeholder = '搜索记录、作者或任务…'
   $('#sort option[value="posts"]').hidden = readOnly || references.has(page)
-  renderStats()
   const items = pageItems()
   const platformFilter = infra && !references.has(page)
   $('#platforms').hidden = !platformFilter
@@ -351,7 +370,7 @@ async function navigate() {
   const params = new URLSearchParams(location.search)
   const id = Number(params.get('task'))
   const requestedTrack = params.get('track')
-  const hash = location.hash.slice(1)
+  const [hash, filters] = location.hash.slice(1).split('?')
   track = infra && !site.track && Object.hasOwn(platforms, requestedTrack) ? requestedTrack : ''
   page = nav.has(hash) ? hash : 'tasks'
   if ((id || track) && !page) page = 'tasks'
@@ -371,6 +390,10 @@ async function navigate() {
   const needsTasks = !readOnly || (!site.publishedTasks && !tasks.length)
   const request = needsTasks && (!loading || id) ? refresh() : null
   render()
+  if (page === 'projects') {
+    if (id || params.has('post')) updateQuery({task: null, post: null})
+    return projects.open(new URLSearchParams(filters))
+  }
   if (!id) return
   await request
   if (initialUrl !== location.href) return
@@ -385,10 +408,10 @@ async function navigate() {
   openTask(task, params.get('post'))
 }
 
-search.oninput = renderCards
+search.oninput = () => page === 'projects' ? projects.filter() : renderCards()
 category.onchange = renderCards
 sort.onchange = renderCards
-$('#reset').onclick = resetFilters
+$('#reset').onclick = () => page === 'projects' ? projects.open() : resetFilters()
 for (const button of document.querySelectorAll('[data-view]')) {
   button.onclick = () => {
     $('#cards').className = button.dataset.view
