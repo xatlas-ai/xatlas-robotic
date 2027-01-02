@@ -1,6 +1,6 @@
 import {call, copyText} from './agent.js'
-import {createIssues} from './issues.js'
-import {createProjects} from './projects.js?v=issues1'
+import {createIssues} from './issues.js?v=issues2'
+import {createProjects} from './projects.js?v=issues2'
 
 const $ = selector => document.querySelector(selector)
 const pageSize = 24
@@ -159,7 +159,10 @@ export function createDirectory(ui, onLoad) {
       if (current !== revision) return
       $('#count').textContent = '目录读取失败'
       cards.innerHTML = '<div class="empty"><button class="outline">重新加载</button></div>'
-      cards.querySelector('button').onclick = () => open(name, params)
+      cards.querySelector('button').onclick = () => {
+        params.set('q', search.value)
+        open(name, params)
+      }
       return
     }
     if (current !== revision) return
@@ -189,6 +192,10 @@ export function createDirectory(ui, onLoad) {
   }
 
   // Reuse the same request for the hero count and the per-project issue links.
-  issues.load().then(data => onLoad('issues', data.entries.length)).catch(() => onLoad('issues', '—'))
+  issues.load().then(data => {
+    if (route === 'issues' && !modes.hidden) return
+    onLoad('issues', data.entries.length)
+    if (route === 'projects' && entries) displayPage(Number(page.value))
+  }).catch(() => onLoad('issues', '—'))
   return {open, filter, close}
 }

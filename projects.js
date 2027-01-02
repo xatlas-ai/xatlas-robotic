@@ -56,7 +56,7 @@ export function createProjects({show, escapeText, externalLink}, issues) {
   }
 
   async function fetchProjects() {
-    const response = await fetch('./projects.json')
+    const response = await fetch('./projects.json', {signal: AbortSignal.timeout(45000)})
     if (!response.ok) throw Error('项目目录读取失败')
     const {updated, projects} = await response.json()
     for (const project of projects) {

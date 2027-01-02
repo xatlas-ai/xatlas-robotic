@@ -1,5 +1,5 @@
 import {createDrawers} from './drawers.js?v=issues1'
-import {createDirectory} from './directory.js'
+import {createDirectory} from './directory.js?v=issues2'
 
 const $ = selector => document.querySelector(selector)
 const dialog = $('dialog')
@@ -7,7 +7,9 @@ const search = $('#q')
 const sort = $('#sort')
 const category = $('#category')
 const {community, repo} = document.documentElement.dataset
-const site = await fetch('./catalog.json').then(r => { if (!r.ok) throw Error('目录读取失败'); return r.json() })
+const response = await fetch('./catalog.json', {signal: AbortSignal.timeout(20000)})
+if (!response.ok) throw Error('目录读取失败')
+const site = await response.json()
 const readOnly = Boolean(repo)
 const math = community === 'math'
 const infra = community === 'infra'

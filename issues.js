@@ -6,7 +6,7 @@ export function createIssues({show, escapeText, externalLink}) {
   const totals = new Map()
 
   async function fetchIssues() {
-    const response = await fetch('./issues.json')
+    const response = await fetch('./issues.json', {signal: AbortSignal.timeout(30000)})
     if (!response.ok) throw Error('任务读取失败')
     const {issues, updated} = await response.json()
     const entries = issues.map(issue => ({

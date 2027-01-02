@@ -304,6 +304,9 @@ svg {
 
 /* Directory */
 .hub { white-space: nowrap; }
+#boot { display: grid; justify-items: center; align-content: center; min-height: 70vh; gap: 14px; color: var(--gray); }
+#boot .brand { color: var(--ink); }
+#boot a { color: var(--accent); }
 .quickStart:hover { background: #ffe7d8; }
 .quickStart svg { width: 16px; }
 .chip {

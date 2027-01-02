@@ -11,10 +11,31 @@
   <link rel="alternate" type="application/json" href="./tasks.json" title="Tasks">
   <link rel="alternate" type="application/json" href="./projects.json" title="Robotics projects">
   <link rel="alternate" type="text/plain" href="./llms.txt" title="Agent instructions">
-  <link rel="stylesheet" href="./style.css?v=issues1">
+  <link rel="stylesheet" href="./style.css?v=issues2">
+  <link rel="preload" href="./catalog.json" as="fetch" crossorigin>
+  <link rel="preload" href="./issues.json" as="fetch" crossorigin>
+  <link rel="preload" href="./tasks.json" as="fetch" crossorigin>
+  <link rel="modulepreload" href="./app.js?v=issues2">
   <link rel="modulepreload" href="./drawers.js?v=issues1">
+  <link rel="modulepreload" href="./directory.js?v=issues2">
+  <link rel="modulepreload" href="./agent.js">
+  <link rel="modulepreload" href="./issues.js?v=issues2">
+  <link rel="modulepreload" href="./projects.js?v=issues2">
   <link rel="license" href="./LICENSE-Ascend-Atlas.txt" title="Ascend Atlas UI">
-  <script type="module" src="./app.js?v=issues1"></script>
+  <script type="module">
+    const boot = document.querySelector('#boot')
+    boot.querySelector('button').onclick = () => location.reload()
+    const slow = setTimeout(() => { boot.querySelector('button').hidden = false }, 8000)
+    try {
+      await import('./app.js?v=issues2')
+      boot.remove()
+    } catch {
+      boot.querySelector('p').textContent = '社区目录加载失败'
+      boot.querySelector('button').hidden = false
+    } finally {
+      clearTimeout(slow)
+    }
+  </script>
 </head>
 <body>
   <svg class="symbols" width="0" height="0" aria-hidden="true">
@@ -26,9 +47,12 @@
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
     <symbol id="issueMark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/></symbol>
   </svg>
-
-
-
+  <div id="boot" role="status">
+    <div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>Robotics Atlas</div>
+    <p>正在加载社区目录…</p>
+    <button class="outline" hidden>重新加载</button>
+    <a href="./llms.txt">Agent 接口 →</a>
+  </div>
   <div id="directory" hidden>
     <header>
       <div class="wrap head">
