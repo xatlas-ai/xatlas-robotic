@@ -8,14 +8,14 @@ export function createIssues({show, escapeText, externalLink}) {
   async function fetchIssues() {
     const response = await fetch('./issues.json', {signal: AbortSignal.timeout(30000)})
     if (!response.ok) throw Error('任务读取失败')
-    const {issues, updated} = await response.json()
+    const {issues, updated, projectPreview = []} = await response.json()
     const entries = issues.map(issue => ({
       ...issue,
       searchText: [issue.repo, '#' + issue.number, issue.title, ...issue.labels,
         issue.category, issue.kind].join(' ').toLowerCase()
     }))
     for (const {repo} of entries) totals.set(repo, (totals.get(repo) || 0) + 1)
-    snapshot = {entries, updated}
+    snapshot = {entries, updated, projectPreview}
     return snapshot
   }
 
@@ -70,5 +70,8 @@ export function createIssues({show, escapeText, externalLink}) {
     return element
   }
 
-  return {load, card, totals}
+  return {
+    load, card, totals,
+    get projectPreview() { return snapshot?.projectPreview || [] }
+  }
 }

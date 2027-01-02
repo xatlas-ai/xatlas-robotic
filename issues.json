@@ -11456,5 +11456,1847 @@
       "helpWanted": false,
       "goodFirstIssue": false
     }
+  ],
+  "projectPreview": [
+    {
+      "repo": "commaai/openpilot",
+      "url": "https://github.com/commaai/openpilot",
+      "description": "面向多种量产车型的驾驶辅助系统，包含道路感知、行驶规划和车辆控制。",
+      "category": "自动驾驶",
+      "language": "Python",
+      "license": "MIT",
+      "licenseSource": "GitHub",
+      "stars": 67003,
+      "pushed": "2027-01-01",
+      "archived": false,
+      "topics": [
+        "robotics",
+        "driver-assistance-systems",
+        "advanced-driver-assistance-systems"
+      ],
+      "tags": [
+        "VLA"
+      ],
+      "ros": [],
+      "sources": [
+        "topic:robotics"
+      ]
+    },
+    {
+      "repo": "openai/gym",
+      "url": "https://github.com/openai/gym",
+      "description": "强化学习环境接口和参考任务，包含机械臂、倒立摆等控制环境。后续维护转到 Gymnasium。",
+      "category": "仿真与物理引擎",
+      "language": "Python",
+      "license": "MIT",
+      "licenseSource": "LICENSE.md",
+      "stars": 37227,
+      "pushed": "2026-03-26",
+      "archived": true,
+      "topics": [],
+      "tags": [
+        "强化学习",
+        "simulation"
+      ],
+      "ros": [],
+      "sources": [
+        "GitHub"
+      ]
+    },
+    {
+      "repo": "AtsushiSakai/PythonRobotics",
+      "url": "https://github.com/AtsushiSakai/PythonRobotics",
+      "description": "用 Python 演示机器人定位、SLAM、路径规划、跟踪控制和机械臂运动学。",
+      "category": "开发与可视化工具",
+      "language": "Python",
+      "license": "MIT",
+      "licenseSource": "LICENSE",
+      "stars": 31289,
+      "pushed": "2027-01-01",
+      "archived": false,
+      "topics": [
+        "autonomous-driving",
+        "autonomous-navigation",
+        "autonomous-vehicles",
+        "path-planning",
+        "robot",
+        "robotics",
+        "slam",
+        "python",
+        "algorithm",
+        "control",
+        "animation",
+        "localization",
+        "cvxpy",
+        "ekf"
+      ],
+      "tags": [
+        "导航",
+        "路径规划",
+        "建图",
+        "自动驾驶"
+      ],
+      "ros": [],
+      "sources": [
+        "topic:autonomous-driving",
+        "topic:autonomous-navigation",
+        "topic:autonomous-vehicles",
+        "topic:path-planning",
+        "topic:robot",
+        "topic:robotics",
+        "topic:slam"
+      ]
+    },
+    {
+      "repo": "Genesis-Embodied-AI/genesis-world",
+      "url": "https://github.com/Genesis-Embodied-AI/genesis-world",
+      "description": "面向机器人学习的物理仿真平台，支持多种物理求解器和并行环境。",
+      "category": "仿真与物理引擎",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 30606,
+      "pushed": "2027-01-01",
+      "archived": false,
+      "topics": [],
+      "tags": [
+        "具身智能",
+        "仿真",
+        "simulation"
+      ],
+      "ros": [],
+      "sources": [
+        "GitHub"
+      ]
+    },
+    {
+      "repo": "huggingface/lerobot",
+      "url": "https://github.com/huggingface/lerobot",
+      "description": "机器人学习框架，覆盖真机遥操作、数据采集、策略训练和机械臂部署。",
+      "category": "具身智能与机器人学习",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 29830,
+      "pushed": "2027-01-01",
+      "archived": false,
+      "topics": [],
+      "tags": [
+        "具身智能",
+        "robot learning"
+      ],
+      "ros": [],
+      "sources": [
+        "https://github.com/worldbench/awesome-embodied-data-pyramid"
+      ]
+    },
+    {
+      "repo": "ApolloAuto/apollo",
+      "url": "https://github.com/ApolloAuto/apollo",
+      "description": "Apollo 自动驾驶平台，涵盖定位、感知、预测、规划和车辆控制。",
+      "category": "自动驾驶",
+      "language": "C++",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 26974,
+      "pushed": "2026-12-25",
+      "archived": false,
+      "topics": [
+        "autonomous-driving",
+        "autonomous-vehicles",
+        "self-driving-car",
+        "apollo",
+        "autonomy"
+      ],
+      "tags": [
+        "自动驾驶"
+      ],
+      "ros": [],
+      "sources": [
+        "topic:autonomous-driving",
+        "topic:autonomous-vehicles",
+        "topic:self-driving-car"
+      ]
+    },
+    {
+      "repo": "Robbyant/lingbot-map",
+      "url": "https://github.com/Robbyant/lingbot-map",
+      "description": "基于视频流进行三维几何重建，估计场景结构和相机运动。",
+      "category": "感知与视觉",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 19763,
+      "pushed": "2026-12-10",
+      "archived": false,
+      "topics": [
+        "slam",
+        "3d-reconstruction",
+        "3d-vision",
+        "multi-view-stereo",
+        "reconstruction",
+        "computer-vision"
+      ],
+      "tags": [
+        "视觉",
+        "建图"
+      ],
+      "ros": [],
+      "sources": [
+        "topic:slam"
+      ]
+    },
+    {
+      "repo": "google-deepmind/mujoco",
+      "url": "https://github.com/google-deepmind/mujoco",
+      "description": "支持关节约束、碰撞和接触动力学的物理引擎，可用于机器人控制与强化学习。",
+      "category": "仿真与物理引擎",
+      "language": "C++",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 19494,
+      "pushed": "2026-12-31",
+      "archived": false,
+      "topics": [
+        "mujoco",
+        "robotics",
+        "physics"
+      ],
+      "tags": [
+        "仿真",
+        "动力学",
+        "simulation"
+      ],
+      "ros": [],
+      "sources": [
+        "https://github.com/worldbench/awesome-embodied-data-pyramid",
+        "topic:mujoco",
+        "topic:robotics"
+      ]
+    },
+    {
+      "repo": "microsoft/AirSim",
+      "url": "https://github.com/microsoft/AirSim",
+      "description": "在虚拟场景中模拟无人机、汽车和机载传感器，提供程序控制接口。",
+      "category": "仿真与物理引擎",
+      "language": "C++",
+      "license": "MIT",
+      "licenseSource": "LICENSE",
+      "stars": 18727,
+      "pushed": "2026-09-15",
+      "archived": false,
+      "topics": [
+        "autonomous-vehicles",
+        "self-driving-car",
+        "drones",
+        "ai",
+        "autonomous-quadcoptor",
+        "research",
+        "computer-vision",
+        "artificial-intelligence",
+        "deeplearning",
+        "deep-reinforcement-learning"
+      ],
+      "tags": [
+        "强化学习",
+        "视觉",
+        "仿真",
+        "无人机",
+        "自动驾驶",
+        "simulation"
+      ],
+      "ros": [],
+      "sources": [
+        "topic:autonomous-vehicles",
+        "topic:self-driving-car"
+      ]
+    },
+    {
+      "repo": "ArduPilot/ardupilot",
+      "url": "https://github.com/ArduPilot/ardupilot",
+      "description": "无人机、地面车、船和水下航行器的自动驾驶与飞控固件。",
+      "category": "无人机与飞控",
+      "language": "C++",
+      "license": "GPL-3.0",
+      "licenseSource": "GitHub",
+      "stars": 16704,
+      "pushed": "2026-12-31",
+      "archived": false,
+      "topics": [
+        "ardupilot",
+        "auv",
+        "drone",
+        "mavlink",
+        "robotics",
+        "ros",
+        "rov",
+        "uav",
+        "ardusub",
+        "rover",
+        "arducopter",
+        "arduplane",
+        "ardurover",
+        "plane",
+        "copter"
+      ],
+      "tags": [
+        "机器人操作系统",
+        "无人机",
+        "水下机器人"
+      ],
+      "ros": [],
+      "sources": [
+        "topic:ardupilot",
+        "topic:auv",
+        "topic:drone",
+        "topic:mavlink",
+        "topic:robotics",
+        "topic:ros",
+        "topic:rov",
+        "topic:uav",
+        "topic:ardusub",
+        "topic:rover"
+      ]
+    },
+    {
+      "repo": "Physical-Intelligence/openpi",
+      "url": "https://github.com/Physical-Intelligence/openpi",
+      "description": "提供 π 系列机器人策略的训练、微调和推理代码，支持视觉、语言与动作联合建模。",
+      "category": "具身智能与机器人学习",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 15136,
+      "pushed": "2026-08-24",
+      "archived": false,
+      "topics": [],
+      "tags": [
+        "VLA",
+        "robot learning"
+      ],
+      "ros": [],
+      "sources": [
+        "https://github.com/jonyzhang2023/awesome-embodied-vla-va-vln"
+      ]
+    },
+    {
+      "repo": "bulletphysics/bullet4",
+      "url": "https://github.com/bulletphysics/bullet4",
+      "description": "刚体动力学与碰撞检测引擎，提供 PyBullet 等机器人仿真接口。",
+      "category": "仿真与物理引擎",
+      "language": "C++",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 15042,
+      "pushed": "2026-12-31",
+      "archived": false,
+      "topics": [
+        "kinematics",
+        "pybullet",
+        "robotics",
+        "simulation",
+        "virtual-reality",
+        "reinforcement-learning",
+        "computer-animation",
+        "game-development",
+        "simulator"
+      ],
+      "tags": [
+        "强化学习",
+        "视觉",
+        "仿真",
+        "运动学",
+        "simulation"
+      ],
+      "ros": [],
+      "sources": [
+        "https://github.com/worldbench/awesome-embodied-data-pyramid",
+        "topic:kinematics",
+        "topic:pybullet",
+        "topic:robotics"
+      ]
+    },
+    {
+      "repo": "carla-simulator/carla",
+      "url": "https://github.com/carla-simulator/carla",
+      "description": "自动驾驶仿真器，可配置城市场景、交通参与者和车载传感器。",
+      "category": "仿真与物理引擎",
+      "language": "C++",
+      "license": "MIT",
+      "licenseSource": "GitHub",
+      "stars": 14931,
+      "pushed": "2027-01-01",
+      "archived": false,
+      "topics": [
+        "autonomous-driving",
+        "autonomous-vehicles",
+        "carla-simulator",
+        "imitation-learning",
+        "ros",
+        "self-driving-car",
+        "simulator",
+        "research",
+        "ai",
+        "artificial-intelligence",
+        "computer-vision",
+        "deep-learning",
+        "deep-reinforcement-learning"
+      ],
+      "tags": [
+        "强化学习",
+        "模仿学习",
+        "视觉",
+        "机器人操作系统",
+        "仿真",
+        "自动驾驶",
+        "simulation"
+      ],
+      "ros": [],
+      "sources": [
+        "topic:autonomous-driving",
+        "topic:autonomous-vehicles",
+        "topic:carla-simulator",
+        "topic:imitation-learning",
+        "topic:ros",
+        "topic:self-driving-car"
+      ]
+    },
+    {
+      "repo": "isl-org/Open3D",
+      "url": "https://github.com/isl-org/Open3D",
+      "description": "处理三维点云与网格的 C++ 和 Python 工具库，支持配准、重建与可视化。",
+      "category": "感知与视觉",
+      "language": "C++",
+      "license": "MIT",
+      "licenseSource": "LICENSE",
+      "stars": 14421,
+      "pushed": "2027-01-01",
+      "archived": false,
+      "topics": [
+        "mesh-processing",
+        "computer-graphics",
+        "opengl",
+        "cpp",
+        "python",
+        "reconstruction",
+        "odometry",
+        "visualization",
+        "registration",
+        "machine-learning"
+      ],
+      "tags": [],
+      "ros": [],
+      "sources": [
+        "GitHub"
+      ]
+    },
+    {
+      "repo": "DLR-RM/stable-baselines3",
+      "url": "https://github.com/DLR-RM/stable-baselines3",
+      "description": "基于 PyTorch 的强化学习算法实现，可训练和评估机器人连续控制策略。",
+      "category": "具身智能与机器人学习",
+      "language": "Python",
+      "license": "MIT",
+      "licenseSource": "GitHub",
+      "stars": 14181,
+      "pushed": "2026-12-11",
+      "archived": false,
+      "topics": [
+        "robotics",
+        "reinforcement-learning",
+        "reinforcement-learning-algorithms",
+        "machine-learning",
+        "gym",
+        "openai",
+        "baselines",
+        "toolbox",
+        "stable-baselines",
+        "python",
+        "pytorch"
+      ],
+      "tags": [
+        "强化学习",
+        "robot learning"
+      ],
+      "ros": [],
+      "sources": [
+        "topic:robotics"
+      ]
+    },
+    {
+      "repo": "makerspet/oomwoo",
+      "url": "https://github.com/makerspet/oomwoo",
+      "description": "开源扫地机器人，结合 ROS 2、激光雷达建图和可打印的机械结构。",
+      "category": "移动机器人",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 13534,
+      "pushed": "2026-12-31",
+      "archived": false,
+      "topics": [
+        "lidar",
+        "lidar-slam",
+        "ros2",
+        "slam",
+        "vacuum-cleaner",
+        "3d-printing",
+        "arduino",
+        "diy-electronics",
+        "diy-project",
+        "esp32",
+        "esp32-arduino",
+        "home-assistant",
+        "raspberry-pi"
+      ],
+      "tags": [
+        "扫地机器人",
+        "激光雷达",
+        "机器人操作系统",
+        "建图",
+        "ROS2"
+      ],
+      "ros": [],
+      "sources": [
+        "topic:lidar",
+        "topic:lidar-slam",
+        "topic:ros2",
+        "topic:slam",
+        "topic:vacuum-cleaner"
+      ]
+    },
+    {
+      "repo": "rwaldron/johnny-five",
+      "url": "https://github.com/rwaldron/johnny-five",
+      "description": "通过 JavaScript 控制开发板、传感器、电机和机器人执行器。",
+      "category": "硬件与驱动",
+      "language": "JavaScript",
+      "license": "MIT",
+      "licenseSource": "README.md",
+      "stars": 13409,
+      "pushed": "2023-10-24",
+      "archived": false,
+      "topics": [
+        "robotics",
+        "javascript",
+        "arduino",
+        "tessel",
+        "raspberry-pi",
+        "chip",
+        "photon",
+        "pcduino",
+        "gpio",
+        "i2c",
+        "adc"
+      ],
+      "tags": [],
+      "ros": [],
+      "sources": [
+        "topic:robotics"
+      ]
+    },
+    {
+      "repo": "PX4/PX4-Autopilot",
+      "url": "https://github.com/PX4/PX4-Autopilot",
+      "description": "PX4 飞控固件，提供飞行状态估计、姿态控制、任务执行和仿真接口。",
+      "category": "无人机与飞控",
+      "language": "C++",
+      "license": "BSD-3-Clause",
+      "licenseSource": "GitHub",
+      "stars": 13381,
+      "pushed": "2026-12-31",
+      "archived": false,
+      "topics": [
+        "drone",
+        "mavlink",
+        "px4",
+        "ros",
+        "ros2",
+        "uav",
+        "fixed-wing",
+        "mavros",
+        "multicopter",
+        "pixhawk",
+        "uas",
+        "dronecode",
+        "autopilot"
+      ],
+      "tags": [
+        "机器人操作系统",
+        "无人机",
+        "ROS2"
+      ],
+      "ros": [],
+      "sources": [
+        "topic:drone",
+        "topic:mavlink",
+        "topic:px4",
+        "topic:ros",
+        "topic:ros2",
+        "topic:uav",
+        "topic:fixed-wing",
+        "topic:mavros",
+        "topic:multicopter"
+      ]
+    },
+    {
+      "repo": "Farama-Foundation/Gymnasium",
+      "url": "https://github.com/Farama-Foundation/Gymnasium",
+      "description": "强化学习环境标准接口，内含基于 MuJoCo 的机器人控制基准。",
+      "category": "仿真与物理引擎",
+      "language": "Python",
+      "license": "MIT",
+      "licenseSource": "GitHub",
+      "stars": 12978,
+      "pushed": "2026-12-28",
+      "archived": false,
+      "topics": [
+        "mujoco",
+        "api",
+        "gym",
+        "reinforcement-learning",
+        "box2d",
+        "classic-control",
+        "farama-foundation",
+        "gymnasium",
+        "openai-gym",
+        "python"
+      ],
+      "tags": [
+        "强化学习",
+        "仿真",
+        "simulation"
+      ],
+      "ros": [],
+      "sources": [
+        "topic:mujoco"
+      ]
+    },
+    {
+      "repo": "autowarefoundation/autoware",
+      "url": "https://github.com/autowarefoundation/autoware",
+      "description": "基于 ROS 2 的自动驾驶软件栈，集成感知、定位、路径规划与控制。",
+      "category": "自动驾驶",
+      "language": "Dockerfile",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 12372,
+      "pushed": "2026-12-28",
+      "archived": false,
+      "topics": [
+        "autonomous-driving",
+        "autonomous-vehicles",
+        "autoware",
+        "ros",
+        "ros2"
+      ],
+      "tags": [
+        "机器人操作系统",
+        "自动驾驶",
+        "ROS2"
+      ],
+      "ros": [],
+      "sources": [
+        "topic:autonomous-driving",
+        "topic:autonomous-vehicles",
+        "topic:autoware",
+        "topic:ros",
+        "topic:ros2"
+      ]
+    },
+    {
+      "repo": "rerun-io/rerun",
+      "url": "https://github.com/rerun-io/rerun",
+      "description": "记录和回放机器人时序数据，可同步查看图像、点云、轨迹和坐标变换。",
+      "category": "开发与可视化工具",
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 12077,
+      "pushed": "2026-12-31",
+      "archived": false,
+      "topics": [
+        "robotics",
+        "physical-ai",
+        "database",
+        "multimodal-ai",
+        "rust-community",
+        "visualization-tools"
+      ],
+      "tags": [],
+      "ros": [],
+      "sources": [
+        "topic:robotics",
+        "topic:physical-ai"
+      ]
+    },
+    {
+      "repo": "betaflight/betaflight",
+      "url": "https://github.com/betaflight/betaflight",
+      "description": "面向多旋翼无人机的飞控固件，支持姿态调节、飞行模式和硬件配置。",
+      "category": "无人机与飞控",
+      "language": "C",
+      "license": "GPL-3.0",
+      "licenseSource": "GitHub",
+      "stars": 12005,
+      "pushed": "2027-01-01",
+      "archived": false,
+      "topics": [
+        "flight-controller",
+        "betaflight",
+        "cleanflight",
+        "hacktoberfest"
+      ],
+      "tags": [],
+      "ros": [],
+      "sources": [
+        "topic:flight-controller",
+        "topic:betaflight"
+      ]
+    },
+    {
+      "repo": "nasa/fprime",
+      "url": "https://github.com/nasa/fprime",
+      "description": "NASA 的组件化飞行软件框架，可用于航天器和机器人系统的嵌入式控制。",
+      "category": "ROS 与中间件",
+      "language": "C++",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 11977,
+      "pushed": "2026-12-31",
+      "archived": false,
+      "topics": [
+        "flight-software",
+        "embedded-systems",
+        "nasa",
+        "cpp",
+        "spaceflight",
+        "real-time",
+        "raspberry-pi",
+        "object-oriented-programming",
+        "components",
+        "framework"
+      ],
+      "tags": [],
+      "ros": [],
+      "sources": [
+        "https://github.com/Ly0n/awesome-robotic-tooling"
+      ]
+    },
+    {
+      "repo": "PointCloudLibrary/pcl",
+      "url": "https://github.com/PointCloudLibrary/pcl",
+      "description": "点云处理库，提供滤波、特征提取、配准、分割和曲面重建算法。",
+      "category": "感知与视觉",
+      "language": "C++",
+      "license": "BSD-3-Clause",
+      "licenseSource": "LICENSE.txt",
+      "stars": 11257,
+      "pushed": "2026-12-31",
+      "archived": false,
+      "topics": [
+        "point-cloud",
+        "pcl",
+        "c-plus-plus",
+        "cpp",
+        "pointcloud",
+        "computer-vision"
+      ],
+      "tags": [
+        "点云",
+        "视觉"
+      ],
+      "ros": [],
+      "sources": [
+        "topic:point-cloud"
+      ]
+    },
+    {
+      "repo": "realsenseai/librealsense",
+      "url": "https://github.com/realsenseai/librealsense",
+      "description": "RealSense 深度相机 SDK，提供深度、彩色、惯性数据采集及处理接口。",
+      "category": "感知与视觉",
+      "language": "C++",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 9159,
+      "pushed": "2027-01-01",
+      "archived": false,
+      "topics": [
+        "librealsense",
+        "developer-kits",
+        "sdk",
+        "library",
+        "camera-api",
+        "computer-vision",
+        "hardware"
+      ],
+      "tags": [
+        "相机",
+        "视觉",
+        "ROS2",
+        "ROS1"
+      ],
+      "ros": [
+        "rolling",
+        "lyrical",
+        "kilted",
+        "jazzy",
+        "humble",
+        "iron",
+        "galactic",
+        "foxy",
+        "noetic",
+        "melodic",
+        "kinetic",
+        "indigo"
+      ],
+      "sources": [
+        "rosdistro",
+        "https://github.com/IntelRealSense/librealsense"
+      ]
+    },
+    {
+      "repo": "isaac-sim/IsaacLab",
+      "url": "https://github.com/isaac-sim/IsaacLab",
+      "description": "基于 Isaac Sim 构建并行机器人仿真环境，训练强化学习和模仿学习策略。",
+      "category": "仿真与物理引擎",
+      "language": "Python",
+      "license": "BSD-3-Clause",
+      "licenseSource": "LICENSE",
+      "stars": 9019,
+      "pushed": "2027-01-01",
+      "archived": false,
+      "topics": [
+        "isaac-sim",
+        "robot-learning",
+        "robotics",
+        "omniverse-kit-extension"
+      ],
+      "tags": [
+        "具身智能",
+        "仿真",
+        "simulation"
+      ],
+      "ros": [],
+      "sources": [
+        "https://github.com/worldbench/awesome-embodied-data-pyramid",
+        "topic:isaac-sim",
+        "topic:robot-learning",
+        "topic:robotics"
+      ]
+    },
+    {
+      "repo": "TheRobotStudio/SO-ARM100",
+      "url": "https://github.com/TheRobotStudio/SO-ARM100",
+      "description": "SO-100 和 SO-101 开源机械臂的结构件、装配资料与遥操作配置。",
+      "category": "机械臂与抓取",
+      "language": null,
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 8742,
+      "pushed": "2026-11-20",
+      "archived": false,
+      "topics": [],
+      "tags": [
+        "机械臂",
+        "manipulation"
+      ],
+      "ros": [],
+      "sources": [
+        "GitHub"
+      ]
+    },
+    {
+      "repo": "NVIDIA/Isaac-GR00T",
+      "url": "https://github.com/NVIDIA/Isaac-GR00T",
+      "description": "为人形机器人提供视觉语言动作模型的训练、适配和推理代码。",
+      "category": "具身智能与机器人学习",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 8560,
+      "pushed": "2026-12-08",
+      "archived": false,
+      "topics": [],
+      "tags": [
+        "VLA",
+        "robot learning"
+      ],
+      "ros": [],
+      "sources": [
+        "https://github.com/worldbench/awesome-embodied-data-pyramid"
+      ]
+    },
+    {
+      "repo": "openvla/openvla",
+      "url": "https://github.com/openvla/openvla",
+      "fork": true,
+      "description": "开源视觉语言动作模型的训练、微调与推理实现，可将图像和指令转换为机械臂动作。",
+      "category": "具身智能与机器人学习",
+      "language": "Python",
+      "license": "MIT",
+      "licenseSource": "GitHub",
+      "stars": 7459,
+      "pushed": "2025-03-23",
+      "archived": false,
+      "topics": [],
+      "tags": [
+        "VLA",
+        "具身智能",
+        "机械臂",
+        "视觉语言动作模型",
+        "视觉",
+        "robot learning"
+      ],
+      "ros": [],
+      "sources": [
+        "https://github.com/H-Freax/Awesome-Video-Robotic-Papers"
+      ]
+    },
+    {
+      "repo": "ros-navigation/navigation2",
+      "url": "https://github.com/ros-navigation/navigation2",
+      "description": "ROS 2 移动机器人导航栈 Nav2，包含地图定位、路径规划、局部控制和行为树。",
+      "category": "导航与路径规划",
+      "language": "C++",
+      "license": "LGPL-2.1-or-later / Apache-2.0 / BSD-3-Clause",
+      "licenseSource": "LICENSE",
+      "stars": 5281,
+      "pushed": "2026-12-31",
+      "archived": false,
+      "topics": [
+        "robotics",
+        "ros2",
+        "navigation"
+      ],
+      "tags": [
+        "机器人操作系统",
+        "导航",
+        "ROS2"
+      ],
+      "ros": [
+        "lyrical",
+        "kilted",
+        "jazzy",
+        "humble",
+        "iron",
+        "galactic",
+        "foxy"
+      ],
+      "sources": [
+        "rosdistro",
+        "topic:robotics",
+        "topic:ros2"
+      ]
+    },
+    {
+      "repo": "cyberbotics/webots",
+      "url": "https://github.com/cyberbotics/webots",
+      "description": "移动机器人、机械臂及传感器的三维仿真环境，支持多种编程语言。",
+      "category": "仿真与物理引擎",
+      "language": "C++",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 4859,
+      "pushed": "2027-01-01",
+      "archived": false,
+      "topics": [
+        "autonomous-vehicles",
+        "robot",
+        "robot-simulation",
+        "robotics",
+        "ros",
+        "ros2",
+        "webots",
+        "simulator",
+        "simulation",
+        "physics-engine",
+        "3d-engine",
+        "fluid-dynamics",
+        "multi-platform"
+      ],
+      "tags": [
+        "机器人操作系统",
+        "仿真",
+        "动力学",
+        "自动驾驶",
+        "ROS2",
+        "simulation"
+      ],
+      "ros": [],
+      "sources": [
+        "topic:autonomous-vehicles",
+        "topic:robot",
+        "topic:robot-simulation",
+        "topic:robotics",
+        "topic:ros",
+        "topic:ros2",
+        "topic:webots"
+      ]
+    },
+    {
+      "repo": "RobotLocomotion/drake",
+      "url": "https://github.com/RobotLocomotion/drake",
+      "description": "用于机器人建模、动力学仿真、运动规划和优化控制的工具箱。",
+      "category": "控制与动力学",
+      "language": "C++",
+      "license": "BSD",
+      "licenseSource": "package.xml",
+      "stars": 4320,
+      "pushed": "2027-01-01",
+      "archived": false,
+      "topics": [
+        "robotics",
+        "drake"
+      ],
+      "tags": [],
+      "ros": [],
+      "sources": [
+        "topic:robotics"
+      ]
+    },
+    {
+      "repo": "introlab/rtabmap",
+      "url": "https://github.com/introlab/rtabmap",
+      "description": "RTAB-Map library and standalone application",
+      "category": "SLAM 与定位",
+      "language": "C++",
+      "license": "BSD-3-Clause",
+      "licenseSource": "LICENSE",
+      "stars": 4194,
+      "pushed": "2026-12-22",
+      "archived": false,
+      "topics": [
+        "robotics",
+        "ros",
+        "ros2",
+        "slam",
+        "scanning",
+        "mapping",
+        "localization",
+        "project-tango",
+        "android",
+        "ios"
+      ],
+      "tags": [
+        "机器人操作系统",
+        "建图",
+        "ROS2",
+        "ROS1",
+        "定位建图"
+      ],
+      "ros": [
+        "rolling",
+        "lyrical",
+        "kilted",
+        "jazzy",
+        "humble",
+        "iron",
+        "galactic",
+        "foxy",
+        "noetic",
+        "melodic",
+        "kinetic",
+        "indigo"
+      ],
+      "sources": [
+        "rosdistro",
+        "https://github.com/tzutalin/awesome-visual-slam",
+        "topic:robotics",
+        "topic:ros",
+        "topic:ros2",
+        "topic:slam"
+      ]
+    },
+    {
+      "repo": "stack-of-tasks/pinocchio",
+      "url": "https://github.com/stack-of-tasks/pinocchio",
+      "description": "A fast and flexible implementation of Rigid Body Dynamics algorithms and their analytical derivatives",
+      "category": "控制与动力学",
+      "language": "C++",
+      "license": "BSD-2-Clause",
+      "licenseSource": "GitHub",
+      "stars": 3965,
+      "pushed": "2027-01-01",
+      "archived": false,
+      "topics": [
+        "kinematics",
+        "motion-planning",
+        "robotics",
+        "ros",
+        "urdf",
+        "dynamics",
+        "analytical-derivatives",
+        "c-plus-plus",
+        "rigid-body-dynamics",
+        "code-generation",
+        "python",
+        "fcl"
+      ],
+      "tags": [
+        "机器人操作系统",
+        "运动规划",
+        "路径规划",
+        "运动学",
+        "动力学",
+        "ROS2",
+        "ROS1"
+      ],
+      "ros": [
+        "rolling",
+        "lyrical",
+        "kilted",
+        "jazzy",
+        "humble",
+        "iron",
+        "galactic",
+        "foxy",
+        "noetic",
+        "melodic",
+        "kinetic"
+      ],
+      "sources": [
+        "rosdistro",
+        "topic:kinematics",
+        "topic:motion-planning",
+        "topic:robotics",
+        "topic:ros",
+        "topic:urdf"
+      ]
+    },
+    {
+      "repo": "SteveMacenski/slam_toolbox",
+      "url": "https://github.com/SteveMacenski/slam_toolbox",
+      "description": "Slam Toolbox for lifelong mapping and localization in potentially massive maps with ROS",
+      "category": "SLAM 与定位",
+      "language": "C++",
+      "license": "LGPL-2.1",
+      "licenseSource": "GitHub",
+      "stars": 2841,
+      "pushed": "2026-12-16",
+      "archived": false,
+      "topics": [],
+      "tags": [
+        "机器人操作系统",
+        "建图",
+        "ROS2",
+        "ROS1",
+        "定位建图"
+      ],
+      "ros": [
+        "lyrical",
+        "kilted",
+        "jazzy",
+        "humble",
+        "iron",
+        "galactic",
+        "foxy",
+        "noetic",
+        "melodic"
+      ],
+      "sources": [
+        "rosdistro"
+      ]
+    },
+    {
+      "repo": "ompl/ompl",
+      "url": "https://github.com/ompl/ompl",
+      "description": "The Open Motion Planning Library (OMPL)",
+      "category": "导航与路径规划",
+      "language": "C++",
+      "license": "BSD-3-Clause",
+      "licenseSource": "LICENSE",
+      "stars": 2237,
+      "pushed": "2026-12-19",
+      "archived": false,
+      "topics": [
+        "motion-planning",
+        "robotics"
+      ],
+      "tags": [
+        "运动规划",
+        "路径规划",
+        "ROS2"
+      ],
+      "ros": [
+        "rolling",
+        "lyrical",
+        "kilted",
+        "jazzy",
+        "iron"
+      ],
+      "sources": [
+        "rosdistro",
+        "topic:motion-planning",
+        "topic:robotics"
+      ]
+    },
+    {
+      "repo": "moveit/moveit2",
+      "url": "https://github.com/moveit/moveit2",
+      "description": "ROS 2 机械臂运动规划框架，提供逆运动学、碰撞检测、轨迹规划与执行接口。",
+      "category": "机械臂与抓取",
+      "language": "C++",
+      "license": "BSD-3-Clause",
+      "licenseSource": "GitHub",
+      "stars": 2196,
+      "pushed": "2026-12-31",
+      "archived": false,
+      "topics": [],
+      "tags": [
+        "机械臂",
+        "机器人操作系统",
+        "运动规划",
+        "ROS2",
+        "manipulation"
+      ],
+      "ros": [
+        "rolling",
+        "lyrical",
+        "kilted",
+        "jazzy",
+        "humble",
+        "iron",
+        "galactic",
+        "foxy"
+      ],
+      "sources": [
+        "rosdistro"
+      ]
+    },
+    {
+      "repo": "ROBOTIS-GIT/turtlebot3",
+      "url": "https://github.com/ROBOTIS-GIT/turtlebot3",
+      "description": "ROS packages for Turtlebot3",
+      "category": "移动机器人",
+      "language": "C++",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 2131,
+      "pushed": "2026-12-18",
+      "archived": false,
+      "topics": [
+        "gazebo",
+        "robot",
+        "robotis",
+        "ros",
+        "slam",
+        "turtlebot3",
+        "dynamixel",
+        "turtlebot",
+        "mobile",
+        "package"
+      ],
+      "tags": [
+        "机器人操作系统",
+        "仿真",
+        "建图",
+        "ROS2",
+        "ROS1"
+      ],
+      "ros": [
+        "rolling",
+        "lyrical",
+        "kilted",
+        "jazzy",
+        "humble",
+        "galactic",
+        "foxy",
+        "noetic",
+        "melodic",
+        "kinetic"
+      ],
+      "sources": [
+        "rosdistro",
+        "topic:gazebo",
+        "topic:robot",
+        "topic:robotis",
+        "topic:ros",
+        "topic:slam",
+        "topic:turtlebot3",
+        "topic:dynamixel",
+        "topic:turtlebot"
+      ]
+    },
+    {
+      "repo": "RoboVerseOrg/RoboVerse",
+      "url": "https://github.com/RoboVerseOrg/RoboVerse",
+      "description": "RoboVerse: Towards a Unified Platform, Dataset and Benchmark for Scalable and Generalizable Robot Learning",
+      "category": "数据集与评测",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 1897,
+      "pushed": "2027-01-01",
+      "archived": false,
+      "topics": [
+        "imitation-learning",
+        "robotics",
+        "reinforcement-learning",
+        "simulation"
+      ],
+      "tags": [
+        "具身智能",
+        "强化学习",
+        "模仿学习",
+        "仿真"
+      ],
+      "ros": [],
+      "sources": [
+        "https://github.com/worldbench/awesome-embodied-data-pyramid",
+        "topic:imitation-learning",
+        "topic:robotics"
+      ]
+    },
+    {
+      "repo": "autowarefoundation/autoware_universe",
+      "url": "https://github.com/autowarefoundation/autoware_universe",
+      "description": "autoware_universe · autonomous-driving / autonomous-vehicles / autoware / ros",
+      "category": "自动驾驶",
+      "language": "C++",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 1853,
+      "pushed": "2027-01-01",
+      "archived": false,
+      "topics": [
+        "autonomous-driving",
+        "autonomous-vehicles",
+        "autoware",
+        "ros",
+        "ros2",
+        "self-driving-car",
+        "calibration",
+        "3d-map",
+        "planner"
+      ],
+      "tags": [
+        "标定",
+        "机器人操作系统",
+        "自动驾驶",
+        "ROS2"
+      ],
+      "ros": [],
+      "sources": [
+        "topic:autonomous-driving",
+        "topic:autonomous-vehicles",
+        "topic:autoware",
+        "topic:ros",
+        "topic:ros2",
+        "topic:self-driving-car"
+      ]
+    },
+    {
+      "repo": "unitreerobotics/unitree_rl_lab",
+      "url": "https://github.com/unitreerobotics/unitree_rl_lab",
+      "description": "This is a repository for reinforcement learning implementation for Unitree robots, based on IsaacLab.",
+      "category": "人形与足式机器人",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 1511,
+      "pushed": "2026-12-03",
+      "archived": false,
+      "topics": [],
+      "tags": [
+        "宇树",
+        "强化学习"
+      ],
+      "ros": [],
+      "sources": [
+        "GitHub"
+      ]
+    },
+    {
+      "repo": "unitreerobotics/unitree_mujoco",
+      "url": "https://github.com/unitreerobotics/unitree_mujoco",
+      "description": "unitree_mujoco · 人形与足式机器人",
+      "category": "人形与足式机器人",
+      "language": "C++",
+      "license": "BSD-3-Clause",
+      "licenseSource": "GitHub",
+      "stars": 1365,
+      "pushed": "2026-09-07",
+      "archived": false,
+      "topics": [],
+      "tags": [
+        "宇树",
+        "仿真"
+      ],
+      "ros": [],
+      "sources": [
+        "GitHub"
+      ]
+    },
+    {
+      "repo": "wpilibsuite/allwpilib",
+      "url": "https://github.com/wpilibsuite/allwpilib",
+      "description": "Official Repository of WPILibJ and WPILibC",
+      "category": "教育与竞赛",
+      "language": "C++",
+      "license": "BSD-3-Clause",
+      "licenseSource": "LICENSE.md",
+      "stars": 1340,
+      "pushed": "2027-01-01",
+      "archived": false,
+      "topics": [
+        "wpilibc",
+        "roborio",
+        "hal",
+        "wpilibj",
+        "ntcore",
+        "cscore"
+      ],
+      "tags": [],
+      "ros": [],
+      "sources": [
+        "GitHub"
+      ]
+    },
+    {
+      "repo": "ros-controls/ros2_control",
+      "url": "https://github.com/ros-controls/ros2_control",
+      "description": "Generic and simple controls framework for ROS 2",
+      "category": "控制与动力学",
+      "language": "C++",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 1115,
+      "pushed": "2027-01-01",
+      "archived": false,
+      "topics": [
+        "robot-control",
+        "robotics",
+        "ros",
+        "ros2",
+        "ros2-control",
+        "ros2-humble",
+        "ros2-jazzy",
+        "control",
+        "control-systems",
+        "controllers",
+        "ros2-rolling"
+      ],
+      "tags": [
+        "机器人操作系统",
+        "ROS2"
+      ],
+      "ros": [
+        "rolling",
+        "lyrical",
+        "kilted",
+        "jazzy",
+        "humble",
+        "iron",
+        "galactic",
+        "foxy"
+      ],
+      "sources": [
+        "rosdistro",
+        "topic:robot-control",
+        "topic:robotics",
+        "topic:ros",
+        "topic:ros2",
+        "topic:ros2-control",
+        "topic:ros2-humble",
+        "topic:ros2-jazzy"
+      ]
+    },
+    {
+      "repo": "unitreerobotics/unitree_sdk2_python",
+      "url": "https://github.com/unitreerobotics/unitree_sdk2_python",
+      "description": "Python interface for unitree sdk2",
+      "category": "人形与足式机器人",
+      "language": "Python",
+      "license": "BSD-3-Clause",
+      "licenseSource": "GitHub",
+      "stars": 872,
+      "pushed": "2026-09-21",
+      "archived": false,
+      "topics": [],
+      "tags": [
+        "宇树"
+      ],
+      "ros": [],
+      "sources": [
+        "GitHub"
+      ]
+    },
+    {
+      "repo": "UniversalRobots/Universal_Robots_ROS2_Driver",
+      "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver",
+      "description": "Universal Robots ROS2 driver supporting CB3 and e-Series",
+      "category": "机械臂与抓取",
+      "language": "C++",
+      "license": "BSD-3-Clause",
+      "licenseSource": "GitHub",
+      "stars": 854,
+      "pushed": "2026-12-27",
+      "archived": false,
+      "topics": [
+        "robotics",
+        "ros2",
+        "ros2-humble",
+        "ros2-foxy",
+        "ros-industrial",
+        "ros2-galactic",
+        "ros2-rolling"
+      ],
+      "tags": [
+        "机器人操作系统",
+        "ROS2",
+        "manipulation"
+      ],
+      "ros": [
+        "rolling",
+        "lyrical",
+        "kilted",
+        "jazzy",
+        "humble",
+        "iron",
+        "galactic",
+        "foxy"
+      ],
+      "sources": [
+        "rosdistro",
+        "topic:robotics",
+        "topic:ros2",
+        "topic:ros2-humble",
+        "topic:ros2-foxy"
+      ]
+    },
+    {
+      "repo": "ros2/rclcpp",
+      "url": "https://github.com/ros2/rclcpp",
+      "description": "ROS 2 的 C++ 客户端库，可创建节点并处理话题、服务和动作。",
+      "category": "ROS 与中间件",
+      "language": "C++",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 835,
+      "pushed": "2027-01-01",
+      "archived": false,
+      "topics": [
+        "hacktoberfest"
+      ],
+      "tags": [
+        "机器人操作系统",
+        "ROS2"
+      ],
+      "ros": [
+        "rolling",
+        "lyrical",
+        "kilted",
+        "jazzy",
+        "humble",
+        "iron",
+        "galactic",
+        "foxy"
+      ],
+      "sources": [
+        "rosdistro"
+      ]
+    },
+    {
+      "repo": "osrf/vrx",
+      "url": "https://github.com/osrf/vrx",
+      "description": "Virtual RobotX (VRX) resources.",
+      "category": "水下与水面机器人",
+      "language": "C++",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 783,
+      "pushed": "2026-08-02",
+      "archived": false,
+      "topics": [
+        "hacktoberfest"
+      ],
+      "tags": [],
+      "ros": [],
+      "sources": [
+        "GitHub"
+      ]
+    },
+    {
+      "repo": "open-rmf/rmf_demos",
+      "url": "https://github.com/open-rmf/rmf_demos",
+      "description": "Demonstrations of Open-RMF",
+      "category": "多机器人协作",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 658,
+      "pushed": "2026-12-28",
+      "archived": false,
+      "topics": [],
+      "tags": [
+        "ROS2"
+      ],
+      "ros": [
+        "rolling",
+        "lyrical",
+        "kilted",
+        "jazzy",
+        "humble",
+        "iron",
+        "galactic",
+        "foxy"
+      ],
+      "sources": [
+        "rosdistro"
+      ]
+    },
+    {
+      "repo": "ROBOTIS-GIT/DynamixelSDK",
+      "url": "https://github.com/ROBOTIS-GIT/DynamixelSDK",
+      "description": "ROBOTIS Dynamixel SDK (Protocol1.0/2.0)",
+      "category": "硬件与驱动",
+      "language": "C++",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 627,
+      "pushed": "2026-12-28",
+      "archived": false,
+      "topics": [
+        "robot",
+        "robotis",
+        "ros",
+        "dynamixel",
+        "dynamixelsdk",
+        "sdk",
+        "arduino",
+        "package",
+        "c",
+        "cpp"
+      ],
+      "tags": [
+        "机器人操作系统",
+        "ROS2",
+        "ROS1"
+      ],
+      "ros": [
+        "rolling",
+        "lyrical",
+        "kilted",
+        "jazzy",
+        "humble",
+        "iron",
+        "galactic",
+        "foxy",
+        "noetic",
+        "melodic",
+        "kinetic",
+        "indigo"
+      ],
+      "sources": [
+        "rosdistro",
+        "topic:robot",
+        "topic:robotis",
+        "topic:ros",
+        "topic:dynamixel"
+      ]
+    },
+    {
+      "repo": "ros2/rviz",
+      "url": "https://github.com/ros2/rviz",
+      "description": "ROS 3D Robot Visualizer",
+      "category": "开发与可视化工具",
+      "language": "C++",
+      "license": "BSD-3-Clause-Clear",
+      "licenseSource": "GitHub",
+      "stars": 508,
+      "pushed": "2026-12-31",
+      "archived": false,
+      "topics": [],
+      "tags": [
+        "机器人操作系统",
+        "ROS2"
+      ],
+      "ros": [
+        "rolling",
+        "lyrical",
+        "kilted",
+        "jazzy",
+        "humble",
+        "iron",
+        "galactic",
+        "foxy"
+      ],
+      "sources": [
+        "rosdistro"
+      ]
+    },
+    {
+      "repo": "ros2/rclpy",
+      "url": "https://github.com/ros2/rclpy",
+      "description": "ROS 2 的 Python 客户端库，用于开发机器人节点并处理话题、服务和动作。",
+      "category": "ROS 与中间件",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 493,
+      "pushed": "2026-12-23",
+      "archived": false,
+      "topics": [
+        "hacktoberfest"
+      ],
+      "tags": [
+        "机器人操作系统",
+        "ROS2"
+      ],
+      "ros": [
+        "rolling",
+        "lyrical",
+        "kilted",
+        "jazzy",
+        "humble",
+        "iron",
+        "galactic",
+        "foxy"
+      ],
+      "sources": [
+        "rosdistro"
+      ]
+    },
+    {
+      "repo": "ros2/rosbag2",
+      "url": "https://github.com/ros2/rosbag2",
+      "description": "rosbag2 收录于 ROS 发行版索引，涉及 rolling、lyrical、kilted、jazzy、humble、iron、galactic、foxy。",
+      "category": "开发与可视化工具",
+      "language": "C++",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 456,
+      "pushed": "2026-12-29",
+      "archived": false,
+      "topics": [],
+      "tags": [
+        "机器人操作系统",
+        "ROS2"
+      ],
+      "ros": [
+        "rolling",
+        "lyrical",
+        "kilted",
+        "jazzy",
+        "humble",
+        "iron",
+        "galactic",
+        "foxy"
+      ],
+      "sources": [
+        "rosdistro"
+      ]
+    },
+    {
+      "repo": "patrykcieslak/stonefish",
+      "url": "https://github.com/patrykcieslak/stonefish",
+      "description": "Stonefish - an advanced C++ simulation library designed for (but not limited to) marine robotics.",
+      "category": "水下与水面机器人",
+      "language": "C++",
+      "license": "GPL-3.0",
+      "licenseSource": "GitHub",
+      "stars": 357,
+      "pushed": "2026-11-26",
+      "archived": false,
+      "topics": [
+        "auv",
+        "robotics",
+        "rov",
+        "underwater-robotics",
+        "simulation",
+        "fluid-dynamics",
+        "marine",
+        "research",
+        "sonar"
+      ],
+      "tags": [
+        "仿真",
+        "动力学",
+        "水下机器人"
+      ],
+      "ros": [],
+      "sources": [
+        "topic:auv",
+        "topic:robotics",
+        "topic:rov",
+        "topic:underwater-robotics"
+      ]
+    },
+    {
+      "repo": "IMRCLab/crazyswarm2",
+      "url": "https://github.com/IMRCLab/crazyswarm2",
+      "fork": true,
+      "description": "通过 ROS 2 控制和协调多架 Crazyflie 微型无人机。",
+      "category": "多机器人协作",
+      "language": "Python",
+      "license": "MIT",
+      "licenseSource": "GitHub",
+      "stars": 277,
+      "pushed": "2026-12-11",
+      "archived": false,
+      "topics": [],
+      "tags": [
+        "ROS2"
+      ],
+      "ros": [
+        "rolling",
+        "lyrical",
+        "jazzy",
+        "humble"
+      ],
+      "sources": [
+        "rosdistro"
+      ]
+    },
+    {
+      "repo": "ros2/ros2cli",
+      "url": "https://github.com/ros2/ros2cli",
+      "description": "ROS 2 command line interface tools",
+      "category": "ROS 与中间件",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "licenseSource": "GitHub",
+      "stars": 277,
+      "pushed": "2026-12-31",
+      "archived": false,
+      "topics": [],
+      "tags": [
+        "机器人操作系统",
+        "ROS2"
+      ],
+      "ros": [
+        "rolling",
+        "lyrical",
+        "kilted",
+        "jazzy",
+        "humble",
+        "iron",
+        "galactic",
+        "foxy"
+      ],
+      "sources": [
+        "rosdistro"
+      ]
+    },
+    {
+      "repo": "jhu-dvrk/sawIntuitiveResearchKit",
+      "url": "https://github.com/jhu-dvrk/sawIntuitiveResearchKit",
+      "description": "cisst/SAW stack for the da Vinci Research Kit (dVRK)",
+      "category": "医疗与康复机器人",
+      "language": "C++",
+      "license": "MIT",
+      "licenseSource": "GitHub",
+      "stars": 178,
+      "pushed": "2026-12-29",
+      "archived": false,
+      "topics": [],
+      "tags": [],
+      "ros": [],
+      "sources": [
+        "GitHub"
+      ]
+    }
   ]
 }

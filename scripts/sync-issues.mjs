@@ -168,7 +168,11 @@ if (!issues.length || new Set(issues.map(issue => issue.url)).size !== issues.le
   throw Error('Empty or duplicate issue list. Keeping the previous snapshot.')
 }
 issues.sort((a, b) => b.updated.localeCompare(a.updated) || a.repo.localeCompare(b.repo) || b.number - a.number)
-const snapshot = {updated: now.toISOString().slice(0, 10), repositories, issues}
+// Let readers open linked repositories while the full project index downloads.
+const projectPreview = [...projects]
+  .sort((a, b) => (b.stars ?? -1) - (a.stars ?? -1))
+  .filter((project, index) => index < 24 || repositories.includes(project.repo))
+const snapshot = {updated: now.toISOString().slice(0, 10), repositories, issues, projectPreview}
 const destination = new URL('../issues.json', import.meta.url)
 const temp = new URL('./issues.json.' + process.pid + '.tmp', destination)
 await writeFile(temp, JSON.stringify(snapshot, null, 2) + '\n')

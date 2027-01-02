@@ -1,5 +1,5 @@
 import {call, copyText} from './agent.js'
-import {createIssues} from './issues.js?v=issues2'
+import {createIssues} from './issues.js?v=issues3'
 import {createProjects} from './projects.js?v=issues2'
 
 const $ = selector => document.querySelector(selector)
@@ -29,6 +29,7 @@ export function createDirectory(ui, onLoad) {
   let selected = ''
   let matches
   let revision = 0
+  let canPreview = false
 
   function query() {
     const args = {}
@@ -64,8 +65,18 @@ export function createDirectory(ui, onLoad) {
     history.replaceState(null, '', '#' + route + (params.size ? '?' + params : ''))
   }
 
+  function showPreview() {
+    if (!canPreview || entries) return
+    const {projectPreview} = issues
+    const repo = search.value.trim().toLowerCase()
+    const rows = repo
+      ? projectPreview.filter(project => project.repo.toLowerCase() === repo)
+      : projectPreview.slice(0, pageSize)
+    cards.replaceChildren(...rows.map(projects.card))
+  }
+
   function filter(number = 1) {
-    if (!entries) return
+    if (!entries) return showPreview()
     const issue = route === 'issues'
     const pasted = issue && search.value.trim().match(issueUrl)
     if (pasted) {
@@ -132,6 +143,7 @@ export function createDirectory(ui, onLoad) {
   function close() {
     revision++
     entries = null
+    canPreview = false
     modes.hidden = pager.hidden = true
     $('#projectFilters').hidden = $('#issueFilters').hidden = true
   }
@@ -148,18 +160,26 @@ export function createDirectory(ui, onLoad) {
     search.value = (params.get('q') || '').slice(0, search.maxLength)
     search.placeholder = issue ? '搜索任务、仓库、#编号或 Issue 链接…' : '搜索仓库、标签或 ROS 版本…'
     $('#notice').replaceChildren()
-    $('#count').textContent = issue ? '正在读取开源任务…' : '正在读取项目目录…'
+    $('#count').textContent = issue ? '正在读取开源任务…' : '正在加载全部项目…'
     $('#reset').hidden = true
     cards.replaceChildren()
-    for (const field of fields) field.disabled = true
+    for (const field of fields) {
+      field.selectedIndex = 0
+      field.disabled = true
+    }
+    canPreview = !issue && [...params.keys()].every(key => key === 'q')
+    showPreview()
     let data
     try {
       data = await (issue ? issues.load() : projects.load())
     } catch {
       if (current !== revision) return
       $('#count').textContent = '目录读取失败'
-      cards.innerHTML = '<div class="empty"><button class="outline">重新加载</button></div>'
-      cards.querySelector('button').onclick = () => {
+      const retry = document.createElement('button')
+      retry.className = 'outline'
+      retry.textContent = '重新加载'
+      $('#notice').replaceChildren(retry)
+      retry.onclick = () => {
         params.set('q', search.value)
         open(name, params)
       }
@@ -193,6 +213,7 @@ export function createDirectory(ui, onLoad) {
 
   // Reuse the same request for the hero count and the per-project issue links.
   issues.load().then(data => {
+    showPreview()
     if (route === 'issues' && !modes.hidden) return
     onLoad('issues', data.entries.length)
     if (route === 'projects' && entries) displayPage(Number(page.value))

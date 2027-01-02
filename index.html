@@ -15,11 +15,11 @@
   <link rel="preload" href="./catalog.json" as="fetch" crossorigin>
   <link rel="preload" href="./issues.json" as="fetch" crossorigin>
   <link rel="preload" href="./tasks.json" as="fetch" crossorigin>
-  <link rel="modulepreload" href="./app.js?v=issues2">
+  <link rel="modulepreload" href="./app.js?v=issues3">
   <link rel="modulepreload" href="./drawers.js?v=issues1">
-  <link rel="modulepreload" href="./directory.js?v=issues2">
+  <link rel="modulepreload" href="./directory.js?v=issues3">
   <link rel="modulepreload" href="./agent.js">
-  <link rel="modulepreload" href="./issues.js?v=issues2">
+  <link rel="modulepreload" href="./issues.js?v=issues3">
   <link rel="modulepreload" href="./projects.js?v=issues2">
   <link rel="license" href="./LICENSE-Ascend-Atlas.txt" title="Ascend Atlas UI">
   <script type="module">
@@ -27,7 +27,7 @@
     boot.querySelector('button').onclick = () => location.reload()
     const slow = setTimeout(() => { boot.querySelector('button').hidden = false }, 8000)
     try {
-      await import('./app.js?v=issues2')
+      await import('./app.js?v=issues3')
       boot.remove()
     } catch {
       boot.querySelector('p').textContent = '社区目录加载失败'

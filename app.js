@@ -1,5 +1,5 @@
 import {createDrawers} from './drawers.js?v=issues1'
-import {createDirectory} from './directory.js?v=issues2'
+import {createDirectory} from './directory.js?v=issues3'
 
 const $ = selector => document.querySelector(selector)
 const dialog = $('dialog')
