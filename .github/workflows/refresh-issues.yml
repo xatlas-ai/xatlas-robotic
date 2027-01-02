@@ -1,0 +1,41 @@
+name: Refresh robotics issues
+
+on:
+  schedule:
+    - cron: '37 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: read
+  pages: write
+
+concurrency:
+  group: refresh-robotics-issues
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Collect public GitHub issues
+        run: node scripts/sync-issues.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Publish the complete snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- issues.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh open robotics issues" -- issues.json
+            git push origin HEAD:main
+          fi
+          # Commits by GITHUB_TOKEN do not trigger branch-based Pages builds.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

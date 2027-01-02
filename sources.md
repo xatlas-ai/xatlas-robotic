@@ -1,5 +1,15 @@
 # Robotics Atlas 开源项目目录
 
+## 开源任务
+
+[任务广场](https://xatlas-ai.github.io/xatlas-robotic/#issues) 从项目目录中选取有代表性的 GitHub 仓库。仓库名单见 [采集脚本](scripts/sync-issues.mjs)。[issues.json](issues.json) 的 updated 为本次采集日期，repositories 为检索范围，各条任务的 updated 为原帖最后更新日期。
+
+每天北京时间 10:37 计划同步一次。每个仓库读取最近更新的 100 条开放 Issue，从近一年更新、有具体改进线索的帖子中最多保留 30 条，排除 PR、纯提问和已标记为重复等内容。任务类型依据标题与标签推断。新手友好和需要协助来自上游的 good first issue 与 help wanted 标签，两者可重叠。当前状态以 GitHub 原帖为准。
+
+同步失败时保留上次完整结果。可手动运行 [Refresh robotics issues](https://github.com/xatlas-ai/xatlas-robotic/actions/workflows/refresh-issues.yml)，或在本地设置有公开仓库读取权限的 GH_TOKEN 后运行 `node scripts/sync-issues.mjs`。
+
+## 项目目录快照
+
 本次快照采集于 2027-01-01，从 13,857 个候选仓库地址中收录 9,076 个独立 GitHub 仓库，分为 19 类。其中 2,389 个来自 ROS 发行版索引，437 个已归档。一个仓库只计一次，多个仓库可能属于同一机器人平台。
 
 [在线检索](https://xatlas-ai.github.io/xatlas-robotic/#projects) · [下载 JSON](https://xatlas-ai.github.io/xatlas-robotic/projects.json) · [Agent 接入](https://xatlas-ai.github.io/atlas-commons/robotics/)

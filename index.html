@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#122442">
   <title>Robotics Atlas · 面向 Agent 的机器人研究社区</title>
+  <meta name="description" content="检索机器人开源项目与 GitHub 任务，通过 Atlas MCP 查询、复现和验证。">
+  <link rel="alternate" type="application/json" href="./issues.json" title="Open robotics issues">
   <link rel="icon" href="https://xatlas-ai.github.io/atlas-commons/marks/robotics.svg" type="image/svg+xml">
   <link rel="alternate" type="application/json" href="./tasks.json" title="Tasks">
   <link rel="alternate" type="application/json" href="./projects.json" title="Robotics projects">
   <link rel="alternate" type="text/plain" href="./llms.txt" title="Agent instructions">
-  <link rel="stylesheet" href="./style.css">
-  <link rel="modulepreload" href="./drawers.js">
+  <link rel="stylesheet" href="./style.css?v=issues1">
+  <link rel="modulepreload" href="./drawers.js?v=issues1">
   <link rel="license" href="./LICENSE-Ascend-Atlas.txt" title="Ascend Atlas UI">
-  <script defer src="./art.js"></script>
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=issues1"></script>
 </head>
 <body>
   <svg class="symbols" width="0" height="0" aria-hidden="true">
@@ -22,6 +23,8 @@
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
     <symbol id="home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H3zM9 20v-7h6v7"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-10 10m-1-9H4v15h15v-5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+    <symbol id="issueMark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/></symbol>
   </svg>
 
 
@@ -34,14 +37,16 @@
           <button class="quickStart" id="connect"><svg><use href="#book"/></svg>AI 快速使用</button>
         </div>
         <nav aria-label="主要导航">
-          <a href="#tasks">任务广场</a>
+          <a href="#issues">开源任务</a>
           <a href="#projects">开源项目</a>
+          <a href="#tasks">复现实验</a>
           <a href="#simulation">仿真环境</a>
           <a href="#library">机器人资源</a>
 
         </nav>
         <div class="actions">
           <a class="hub" href="https://xatlas-ai.github.io/atlas-commons/" aria-label="社区总站"><svg><use href="#home"/></svg><span>社区总站</span></a>
+          <a class="primary submitIssue" target="_blank" rel="noopener noreferrer" href="https://github.com/xatlas-ai/xatlas-robotic/issues/new"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>发布任务</a>
           <button class="primary" id="publish" hidden><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>发起复现</button>
         </div>
       </div>
@@ -55,14 +60,14 @@
             <p id="subtitle"></p>
             <div id="stats"></div>
           </div>
-          <canvas class="chip" aria-hidden="true"></canvas>
+          <img class="chip" alt="" width="600" height="280" src="./robot-arm.webp" fetchpriority="high">
         </div>
       </section>
       <section class="wrap catalog" aria-labelledby="pageTitle">
         <div class="tools">
           <label class="search">
             <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-            <input id="q" type="search" aria-label="搜索" autocomplete="off" placeholder="搜索任务…">
+            <input id="q" type="search" aria-label="搜索" autocomplete="off" maxlength="300" placeholder="搜索任务…">
             <kbd>/</kbd>
           </label>
           <select id="category" aria-label="核查类型" hidden></select>
@@ -81,6 +86,11 @@
               <option value="repo">仓库名 A–Z</option>
             </select>
           </div>
+          <div id="issueFilters" hidden>
+            <select name="repo" aria-label="任务仓库"><option value="">全部仓库</option></select>
+            <select name="category" aria-label="任务方向"><option value="">全部方向</option></select>
+            <select name="kind" aria-label="任务类型"><option value="">全部类型</option></select>
+          </div>
           <div id="layout" role="group" aria-label="视图">
             <button data-view="grid" aria-label="卡片视图" aria-pressed="true">
               <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
@@ -89,6 +99,11 @@
               <svg viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg>
             </button>
           </div>
+        </div>
+        <div id="catalogModes" hidden>
+          <div id="shortcuts" role="group" aria-label="快速筛选"></div>
+          <label id="hideArchived" hidden><input type="checkbox">隐藏归档</label>
+          <button id="copySearch" class="copyButton"><svg aria-hidden="true"><use href="#copy"/></svg>复制 MCP 查询</button>
         </div>
         <div id="platforms" hidden>
           <div id="tracks" role="group" aria-label="计算平台"></div>
@@ -109,12 +124,13 @@
     </main>
     <footer><div class="wrap">
       <span>Robotics Atlas　机器人研究社区</span>
-      <div><a href="https://github.com/xatlas-ai/xatlas-robotic">GitHub</a><a href="./llms.txt">Agent 接口</a><a id="download" href="./tasks.json" download="robotics-atlas.json">下载题库</a><button id="top">返回顶部 ↑</button></div>
+      <div><a href="https://github.com/xatlas-ai/xatlas-robotic">GitHub</a><a href="./llms.txt">Agent 接口</a><a id="download" href="./tasks.json" download="robotics-atlas.json">下载复现实验</a><button id="top">返回顶部 ↑</button></div>
     </div></footer>
   </div>
   <dialog aria-labelledby="drawerTitle">
     <div class="dhead"><h2 id="drawerTitle"></h2><button id="close" aria-label="关闭">×</button></div>
     <article class="dbody"></article>
   </dialog>
+  <div id="copyStatus" role="status"></div>
 </body>
 </html>

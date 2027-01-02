@@ -1,5 +1,5 @@
-import {createDrawers} from './drawers.js'
-import {createProjects} from './projects.js'
+import {createDrawers} from './drawers.js?v=issues1'
+import {createDirectory} from './directory.js'
 
 const $ = selector => document.querySelector(selector)
 const dialog = $('dialog')
@@ -15,6 +15,7 @@ const query = site.query
 const feed = readOnly ? './tasks.json' : './api/tasks' + (math ? '?status=all' : query)
 const platforms = {ascend: 'Ascend', cuda: 'CUDA'}
 const sections = {
+  issues: '从 GitHub 选择任务，交给 Agent 分析与复现。',
   tasks: math ? '查找论文中的开放问题，核对原文与已有进展。' : site.intro[0],
   projects: '查找机器人框架、仿真器、算法和硬件驱动的源码。',
   [site.special]: site.specialHint,
@@ -116,10 +117,11 @@ const drawers = createDrawers({
   getTasks: () => tasks, getTrack: () => site.track || track
 })
 
-const projects = createProjects({show, escapeText, externalLink, onLoad(count) {
-  site.projectCount = count
+const directory = createDirectory({show, escapeText, externalLink}, (route, count) => {
+  if (route === 'issues') site.issueCount = count
+  else site.projectCount = count
   renderStats()
-}})
+})
 
 const latest = $('#ascendLatest')
 if (latest) latest.onclick = () => drawers.latestAscend(latest.dataset.issues)
@@ -178,10 +180,10 @@ function pageItems() {
 
 function renderStats() {
   const counts = [
-    ['tasks', math ? '论文问题' : '复现任务', math ? tasks.filter(t => t.collection === 'papers').length : tasks.length],
+    ['issues', '开源任务', site.issueCount?.toLocaleString() ?? '…'],
     ['projects', '开源项目', site.projectCount?.toLocaleString() ?? '…'],
-    [site.special, site.specialLabel, site.featured?.length ?? tasks.filter(t => t.collection === 'millennium').length],
-    ['library', site.libraryLabel, site.library.length]
+    ['tasks', '复现实验', tasks.length || (loading ? '…' : loadFailed ? '—' : 0)],
+    [site.special, site.specialLabel, site.featured?.length ?? 0]
   ]
   if (!readOnly) counts.push(['posts', '社区讨论', tasks.reduce((sum, t) => sum + (t.posts?.length || 0), 0)])
   $('#stats').innerHTML = counts.map(([route, label, count]) =>
@@ -228,18 +230,17 @@ function render() {
   }
   $('#pageTitle').textContent = nav.get(page).textContent
   $('#subtitle').textContent = sections[page]
-  const browsingProjects = page === 'projects'
-  $('.catalog').classList.toggle('projectsView', browsingProjects)
-  $('#projectFilters').hidden = !browsingProjects
-  $('.categories').hidden = browsingProjects
-  sort.hidden = browsingProjects
+  const browsing = page === 'projects' || page === 'issues'
+  $('.catalog').classList.toggle('projectsView', browsing)
+  $('.catalog').classList.toggle('issuesView', page === 'issues')
+  $('.categories').hidden = browsing
+  sort.hidden = browsing
   renderStats()
-  if (browsingProjects) {
+  if (browsing) {
     category.hidden = true
-    search.placeholder = '搜索仓库、标签或 ROS 版本…'
     return
   }
-  $('#projectPager').hidden = true
+  directory.close()
   $('#notice').textContent = math && page === 'tasks' ? '论文原文核对于 2026-12-29' : ''
   search.placeholder = references.has(page) ? '搜索名称、领域或关键词…' : site.placeholder[0] + '…'
   if (['posts', 'audit', 'reports'].includes(page)) search.placeholder = '搜索记录、作者或任务…'
@@ -372,7 +373,7 @@ async function navigate() {
   const requestedTrack = params.get('track')
   const [hash, filters] = location.hash.slice(1).split('?')
   track = infra && !site.track && Object.hasOwn(platforms, requestedTrack) ? requestedTrack : ''
-  page = nav.has(hash) ? hash : 'tasks'
+  page = nav.has(hash) ? hash : id ? 'tasks' : 'issues'
   if ((id || track) && !page) page = 'tasks'
   if (references.has(page) && track) {
     track = ''
@@ -390,9 +391,9 @@ async function navigate() {
   const needsTasks = !readOnly || (!site.publishedTasks && !tasks.length)
   const request = needsTasks && (!loading || id) ? refresh() : null
   render()
-  if (page === 'projects') {
+  if (page === 'projects' || page === 'issues') {
     if (id || params.has('post')) updateQuery({task: null, post: null})
-    return projects.open(new URLSearchParams(filters))
+    return directory.open(page, new URLSearchParams(filters))
   }
   if (!id) return
   await request
@@ -408,10 +409,10 @@ async function navigate() {
   openTask(task, params.get('post'))
 }
 
-search.oninput = () => page === 'projects' ? projects.filter() : renderCards()
+search.oninput = () => page === 'projects' || page === 'issues' ? directory.filter() : renderCards()
 category.onchange = renderCards
 sort.onchange = renderCards
-$('#reset').onclick = () => page === 'projects' ? projects.open() : resetFilters()
+$('#reset').onclick = () => page === 'projects' || page === 'issues' ? directory.open(page) : resetFilters()
 for (const button of document.querySelectorAll('[data-view]')) {
   button.onclick = () => {
     $('#cards').className = button.dataset.view

@@ -308,10 +308,7 @@ svg {
 .quickStart svg { width: 16px; }
 .chip {
   height: 100%;
-  right: -2%;
-  background-image: linear-gradient(#e68a5b21 1px, transparent 1px),linear-gradient(90deg,#e68a5b21 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: radial-gradient(ellipse, black 52%, transparent 74%);
+  right: -3%;
 }
 .tools { gap: 12px; }
 #category, #sort { min-width: 128px; padding: 0 12px; outline: none; }
@@ -395,10 +392,53 @@ svg {
 .dbody .primary:disabled { opacity: .6; }
 .outline { align-items: center; }
 
-/* Open-source projects */
-#projectFilters { display: contents; }
-#projectFilters select { width: 132px; min-width: 0; padding-inline: 10px; }
-#projectFilters [name="category"] { width: 172px; }
+/* Open-source directories */
+#projectFilters, #issueFilters { display: contents; }
+#projectFilters select, #issueFilters select { width: 132px; min-width: 0; padding-inline: 10px; }
+.projectsView select[name="category"], #issueFilters select[name="repo"] { width: 172px; }
+#catalogModes, #shortcuts, #shortcuts button, #hideArchived, .copyButton, .issueSource, .issueTags, .relatedLinks, .agentPrompt > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#catalogModes { margin-top: 15px; border-bottom: 1px solid var(--line); gap: 24px; }
+#shortcuts { gap: 24px; min-width: 0; margin-right: auto; overflow-x: auto; scrollbar-width: none; }
+#shortcuts button { color: #545d6c; height: 51px; white-space: nowrap; font-weight: 550; border-bottom: 2px solid transparent; }
+#shortcuts span { padding: 1px 7px; line-height: 18px; border-radius: 6px; color: #606876; font-size: 12px; background: #eaecef; }
+#shortcuts [aria-pressed=true], #shortcuts button:hover { color: var(--accent); }
+#shortcuts [aria-pressed=true] { border-color: var(--orange); }
+#shortcuts [aria-pressed=true] span { background: #ffe7da; color: var(--accent); }
+#hideArchived, .copyButton { cursor: pointer; color: #606876; font-size: 13px; white-space: nowrap; }
+#hideArchived input { accent-color: var(--orange); margin: 0; width: 15px; height: 15px; }
+.copyButton { color: #c63c17; font-weight: 600; gap: 5px; }
+.copyButton:hover { color: #912904; }
+.copyButton svg, .cfoot .copyButton svg { margin: 0; color: inherit; width: 15px; height: 15px; }
+#copyStatus:not(:empty) {
+  position: fixed; z-index: 4; bottom: 28px; inset-inline: 0; margin: auto;
+  width: max-content; max-width: 90%; padding: 11px 18px; border-radius: 10px;
+  background: #212633; color: white; box-shadow: 0 5px 18px #16141624; pointer-events: none;
+}
+.agentPrompt { margin-top: 24px; }
+.agentPrompt > div { justify-content: space-between; }
+.agentPrompt pre { margin: 8px 0 0; font: 13px/1.75 Consolas, monospace; color: #263446; border: 1px solid #e8e9eb; }
+.relatedLinks { flex-wrap: wrap; gap: 10px 20px; margin-block: 14px; }
+.issueCard { position: relative; gap: 13px; }
+.issueSource { font-size: 13px; color: #555e6e; line-height: 1.45; }
+.issueSource svg { color: #138454; width: 16px; height: 16px; flex-shrink: 0; stroke-width: 2; }
+.issueSource a, .issueCard .copyButton { position: relative; z-index: 1; margin-left: auto; }
+.issueSource a { white-space: nowrap; color: #666f7e; font-variant-numeric: tabular-nums; }
+.issueSource a:hover { color: var(--accent); }
+.issueTitle { color: #1d2028; font-weight: 650; font-size: 17px; line-height: 1.45; overflow-wrap: anywhere; }
+.issueTitle::after { content: ""; position: absolute; inset: 0; }
+.issueTags { flex-wrap: wrap; gap: 6px; margin-top: auto; font-size: 12px; }
+.issueTags .welcomeTag { color: #087053; background: #e4f7ed; }
+.issueCard .cfoot { margin-top: 0; }
+.list .issueCard .cfoot { grid-row: 1 / 4; }
+.list .issueSource a { margin-left: 4px; }
+.list .issueCard { row-gap: 6px; }
+.list .issueTitle { font-size: 16px; }
+.projectCard .issuesLink { margin-left: auto; }
+.projectCard .issuesLink + a:last-child { margin-left: 6px; }
 .projectsView #summary { padding-right: 0; }
 .projectsView #notice { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 14px; }
 .projectsView #notice a, .projectCard .cfoot a { color: var(--accent); white-space: nowrap; }
@@ -420,12 +460,26 @@ svg {
 @media (max-width: 1090px) {
   .projectsView .tools { display: grid; grid-template-columns: 1fr auto; }
   .projectsView #layout { grid-area: 1 / 2; }
-  #projectFilters { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: inherit; }
-  #projectFilters select, #projectFilters [name="category"] { width: 100%; }
+  #projectFilters, #issueFilters { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: inherit; }
+  #issueFilters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #projectFilters select, #projectFilters [name="category"], #issueFilters select, #issueFilters select[name] { width: 100%; }
+  #shortcuts { gap: 16px; }
+}
+@media (max-width: 899px) {
+  .list .issueCard .cfoot { grid-row: auto; }
 }
 @media (max-width: 660px) {
   #projectFilters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #projectFilters select, .projectsView .search { height: 41px; font-size: 13px; padding-inline: 7px; }
+  #projectFilters select, #issueFilters select, .projectsView .search { height: 41px; font-size: 13px; padding-inline: 7px; }
+  #catalogModes { flex-wrap: wrap; gap: 8px 14px; margin-top: 6px; padding-bottom: 10px; }
+  #shortcuts { flex-basis: 100%; }
+  #shortcuts button { font-size: 13px; height: 42px; gap: 4px; }
+  #shortcuts span { padding-inline: 4px; font-size: 11px; }
+  #hideArchived, .copyButton { font-size: 12px; }
+  #copySearch { margin-left: auto; }
+  .issuesView #shortcuts { gap: 6px; justify-content: space-between; }
+  .issueTitle { font-size: 16px; }
+  .issueSource { font-size: 12px; }
   .projectsView .search { gap: 6px; }
   .projectsView .search input { font-size: 13px; }
   .projectsView kbd { display: none; }
@@ -460,7 +514,7 @@ svg {
   .banner { min-height: 0; padding: 24px 0; }
   .intro { width: 100%; }
   .intro p { max-width: 62%; font-size: 13px; }
-  .chip { top: 1%; width: 45%; height: 75%; }
+  .chip { top: 0; width: 60%; right: -13%; height: 75%; mask-image: linear-gradient(90deg, transparent, black 23%, black 81%, transparent); }
   .eyebrow { font-size: 10px; gap: 7px; }
   h1 { font-size: clamp(25px,7.3vw,34px); margin: 10px 0 8px; }
   #stats { max-width: 450px; }
@@ -518,10 +572,14 @@ svg {
   #tabs { gap: 14px; }
   #tabs button { font-size: 12px; }
   .quickStart svg { display: none; }
+  .identity { gap: 6px; }
+  .actions { gap: 7px; }
+  .actions .submitIssue { font-size: 12px; }
   .actions .primary { padding: 0 7px; gap: 3px; }
   .skyFoot { gap: 7px; }
 }
 @media (max-width: 355px) {
+  .actions .hub { display: none; }
   .head:has(.primary:not([hidden])) .quickStart { font-size: 11px; padding-inline: 3px; }
   .head:has(.primary:not([hidden])) .brand svg { width: 21px; }
   .skyBrand svg { width: 22px; }

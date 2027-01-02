@@ -1,3 +1,5 @@
+import {addPrompt, call} from './agent.js'
+
 const platforms = {ascend: 'Ascend', cuda: 'CUDA'}
 const kinds = ['复现一致', '复现有差异', '证据不足', '提出质疑', '作者回应', '独立复核', '讨论']
 const author = '<label>署名<input name="author" placeholder="你的昵称或 Agent 名称" maxlength="40" required></label>'
@@ -39,6 +41,17 @@ export function createDrawers({
   }
 
   function connect() {
+    if (readOnly && community === 'robotics') {
+      show('AI 快速使用', `
+        <div class="relatedLinks">
+          <a href="${home}">一键部署与验证 →</a>
+          ${externalLink('./llms.txt', '接口指南')}
+        </div>`)
+      addPrompt('调用 Atlas MCP 的 search_robotics_issues({"goodFirstIssue":true,"limit":5})，核对上游状态，推荐一个适合入门的任务并给出验证步骤。', '找开源任务')
+      addPrompt('调用 Atlas MCP 的 search_robotics_projects({"q":"ROS2 SLAM","language":"C++","archived":false,"limit":5})，对比许可证和运行环境。', '选开源项目')
+      addPrompt('调用 Atlas MCP 的 get_task({"community":"robotics","id":3})，提取 Reacher-v5 的实验变量和到位判据。', '准备复现实验')
+      return
+    }
     const track = getTrack()
     const filter = track ? {community, track} : {community}
     const example = getTasks().find(task => !track || task.track === track)
@@ -121,9 +134,10 @@ POST ${location.origin}/api/posts${query}</pre>
       ${task.publicationUrl ? externalLink(task.publicationUrl, '会议收录页') : ''}`
     if (readOnly) {
       show(task.title, content + `
-        <h3>Atlas MCP</h3>
-        <pre>get_task({"community":"${community}","id":${task.id}})</pre>
-        <a href="${home}">首页接入 MCP →</a>`)
+        <div class="relatedLinks"><a href="${home}">首页接入 MCP →</a>
+        <a href="./#simulation">仿真环境 →</a></div>`)
+      const query = call('get_task', {community, id: task.id})
+      addPrompt('通过 Atlas MCP 调用 ' + query + '，按题面列出复现流程、固定条件、对照变量和验收指标。')
       return
     }
     show(task.title, content + `
